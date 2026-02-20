@@ -43,8 +43,8 @@ class ClassDetailResource extends Resource
     {
         return [
             'index' => ListClassDetails::route('/'),
-            'create' => CreateClassDetail::route('/create'),
-            'edit' => EditClassDetail::route('/{record}/edit'),
+          //  'create' => CreateClassDetail::route('/create'),
+           // 'edit' => EditClassDetail::route('/{record}/edit'),
         ];
     }
 }

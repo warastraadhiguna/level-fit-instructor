@@ -19,5 +19,18 @@ class ClassDetail extends Model
         'status',
         'canceled_at'
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }    
 
+    public function member()
+    {
+        return $this->belongsTo(Member::class);
+    }      
+
+    public function classSchedule()
+    {
+        return $this->belongsTo(ClassSchedule::class);
+    }      
 }
