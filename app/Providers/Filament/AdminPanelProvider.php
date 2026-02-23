@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')        
             ->authGuard('instructor')
             ->topNavigation()
+            ->globalSearch(false)
             ->colors([
                 'primary' => Color::Amber,
             ])

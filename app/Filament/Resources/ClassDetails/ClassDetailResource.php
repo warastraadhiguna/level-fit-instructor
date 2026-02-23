@@ -9,6 +9,7 @@ use App\Filament\Resources\ClassDetails\Schemas\ClassDetailForm;
 use App\Filament\Resources\ClassDetails\Tables\ClassDetailsTable;
 use App\Models\ClassDetail;
 use BackedEnum;
+use Illuminate\Database\Eloquent\Builder;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,7 @@ class ClassDetailResource extends Resource
 {
     protected static ?string $model = ClassDetail::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Users;
 
     protected static ?string $recordTitleAttribute = 'ClassDetail';
 
@@ -30,6 +31,22 @@ class ClassDetailResource extends Resource
     public static function table(Table $table): Table
     {
         return ClassDetailsTable::configure($table);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $instructorId = auth('instructor')->id();
+
+        return parent::getEloquentQuery()
+            ->whereHas('classSchedule', function (Builder $query) use ($instructorId): void {
+                $query->whereDate('class_date', today());
+
+                if ($instructorId) {
+                    $query->where('class_instructor_id', $instructorId);
+                } else {
+                    $query->whereRaw('1 = 0');
+                }
+            });
     }
 
     public static function getRelations(): array
