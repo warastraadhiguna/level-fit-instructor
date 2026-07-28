@@ -26,7 +26,8 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')        
+            ->path('admin')
+            ->brandName(config('app.name'))
             ->authGuard('instructor')
             ->topNavigation()
             ->globalSearch(false)

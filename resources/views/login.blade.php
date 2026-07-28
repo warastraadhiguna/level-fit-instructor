@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instructor Login | Level Fit Gym</title>
+    <title>Instructor Login | {{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -216,7 +216,7 @@
 <body>
     <main class="shell">
         <section class="intro">
-            <p class="kicker">Level Fit Gym</p>
+            <p class="kicker">{{ config('app.name') }}</p>
             <h1 class="title">Coach Better.<br>Track Smarter.</h1>
             <p class="lead">
                 Masuk ke dashboard instructor untuk mengelola kelas, memantau progress member, dan menjaga performa latihan tetap konsisten setiap hari.
@@ -242,7 +242,7 @@
             </a>
 
             <p class="note">
-                Akses dibatasi untuk instructor yang terdaftar. Jika belum bisa masuk, hubungi <span class="highlight">admin Level Fit</span>.
+                Akses dibatasi untuk instructor yang terdaftar. Jika belum bisa masuk, hubungi <span class="highlight">admin {{ config('app.name') }}</span>.
             </p>
         </section>
     </main>
