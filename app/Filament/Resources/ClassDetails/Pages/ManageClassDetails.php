@@ -48,6 +48,11 @@ class ManageClassDetails extends ManageRelatedRecords
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('scanQrCheckIn')
+                ->label('Scan QR Check In')
+                ->icon('heroicon-m-qr-code')
+                ->color('success')
+                ->url(route('instructor.class-check-in', ['classSchedule' => $this->getRecord()])),
             Action::make('backToSchedules')
                 ->label('Back to Schedules')
                 ->icon('heroicon-m-arrow-left')
